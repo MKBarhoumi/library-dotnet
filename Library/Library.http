@@ -1,0 +1,113 @@
+@Library_HostAddress = http://localhost:8081
+
+GET {{Library_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+### 1. Get all books
+GET http://localhost:8081/api/books
+
+### 2. Create a valid book
+POST http://localhost:8081/api/books
+Content-Type: application/json
+
+{
+  "title": "The Botany of Desire",
+  "author": "Michael Pollan",
+  "isbn": "9780375760396"
+}
+
+### 3. Create a book with a blank title
+POST http://localhost:8081/api/books
+Content-Type: application/json
+
+{
+  "title": "",
+  "author": "Michael Pollan",
+  "isbn": "9780375760396"
+}
+
+### 4. Create a book with an invalid ISBN
+POST http://localhost:8081/api/books
+Content-Type: application/json
+
+{
+  "title": "Test Book",
+  "author": "Test Author",
+  "isbn": "12345"
+}
+
+### 5. Get an unknown book
+GET http://localhost:8081/api/books/9999
+
+### GET all books
+GET http://localhost:8081/api/books
+
+### GET book by ID
+GET http://localhost:8081/api/books/10
+
+### POST create book
+POST http://localhost:8081/api/books
+Content-Type: application/json
+
+{
+  "title": "Clean Code",
+  "author": "Robert C. Martin",
+  "isbn": "9780132350884"
+}
+
+### PUT update book
+PUT http://localhost:8081/api/books/10
+Content-Type: application/json
+
+{
+  "title": "Clean Code - Updated",
+  "author": "Robert C. Martin",
+  "isbn": "9780132350884"
+}
+
+### DELETE book
+DELETE http://localhost:8081/api/books/10
+
+### GET all members
+GET http://localhost:8081/api/members
+
+### POST create member
+POST http://localhost:8081/api/members
+Content-Type: application/json
+
+{
+  "name": "Mohamed",
+  "email": "mohamed@test.com"
+}
+
+### POST create another member
+POST http://localhost:8081/api/members
+Content-Type: application/json
+
+{
+  "name": "Ahmed",
+  "email": "ahmed@test.com"
+}
+
+### GET all loans
+GET http://localhost:8081/api/loans
+
+### POST borrow a book
+POST http://localhost:8081/api/loans
+Content-Type: application/json
+
+{
+  "bookId": 5,
+  "memberId": 3
+}
+
+### POST return a loan
+POST http://localhost:8081/api/loans/1/return
+
+###
+GET http://localhost:8081/api/books
+X-Correlation-ID: lab4-test-001
+
+###
+GET http://localhost:8081/api/books
